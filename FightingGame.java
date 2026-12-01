@@ -1,7 +1,9 @@
 package com.itheima.ui;
 
+import com.itheima.domain.EnemyCharacter;
 import com.itheima.domain.HeroCharacter;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class FightingGame {
@@ -10,6 +12,21 @@ public class FightingGame {
     public void gameStart(String username){
         //1.显示游戏的标题
         System.out.println(username+"欢迎来到文字格斗游戏");
+
+        //2.创建玩家角色（名字+属性分配）
+        HeroCharacter player = createPlayerCharacter(username);
+
+        //3.显示创建角色的信息和技能列表
+        System.out.println("角色创建成功！");
+        System.out.println("初始属性为：" + player.show());
+        System.out.println("拥有的技能：" + player.showSkill());
+
+        //4.创建多个敌人列表
+        ArrayList<EnemyCharacter> enemyList = new ArrayList<>();
+    enemyList.add(new EnemyCharacter("初级战士",80,15,10,"猛击"));
+    enemyList.add(new EnemyCharacter("敏捷刺客",60,20,5,"快速攻击"));
+    enemyList.add(new EnemyCharacter("重装坦克",120,10,20,"防御姿态"));
+    enemyList.add(new EnemyCharacter("神秘法师",70,25,8,"火球术"));
     }
 
     //作用：用来创建一个玩家的角色
@@ -54,6 +71,29 @@ public class FightingGame {
                 input = points;
             }
 
+            //剩余：20
+            //   录入：10点
+            //计算一下剩余还有多少个属性点
+            points = points - input;
+
+            //记录分配属性点
+            values[i] = input;
         }
+
+        //创建玩家角色的对象
+        HeroCharacter player = new HeroCharacter(
+                username,//角色名字
+                100 + values[0]*10,//生命值
+                10 + values[1]*2,//攻击力
+                0 + values[2]*1//防御力
+        );
+
+        //添加玩家技能
+        player.skillList.add("普通攻击");
+        player.skillList.add("强力攻击");
+        player.skillList.add("生命汲取");
+
+        //把玩家的对象返回
+        return  player;
     }
 }
