@@ -4,6 +4,7 @@ import com.itheima.domain.EnemyCharacter;
 import com.itheima.domain.HeroCharacter;
 
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
 
 public class FightingGame {
@@ -23,10 +24,45 @@ public class FightingGame {
 
         //4.创建多个敌人列表
         ArrayList<EnemyCharacter> enemyList = new ArrayList<>();
-    enemyList.add(new EnemyCharacter("初级战士",80,15,10,"猛击"));
-    enemyList.add(new EnemyCharacter("敏捷刺客",60,20,5,"快速攻击"));
-    enemyList.add(new EnemyCharacter("重装坦克",120,10,20,"防御姿态"));
-    enemyList.add(new EnemyCharacter("神秘法师",70,25,8,"火球术"));
+        enemyList.add(new EnemyCharacter("初级战士",80,15,10,"猛击"));
+        enemyList.add(new EnemyCharacter("敏捷刺客",60,20,5,"快速攻击"));
+        enemyList.add(new EnemyCharacter("重装坦克",120,10,20,"防御姿态"));
+        enemyList.add(new EnemyCharacter("神秘法师",70,25,8,"火球术"));
+
+         //5.准备战斗（依次跟多个敌人战斗）
+         int count = 1;//记录当前我是跟第几个敌人进行战斗
+         int wins = 0;//记录了胜利了几场
+
+        //游戏中，我是依次跟多个敌人进行战斗，直到我方的生命值为0，游戏才会结束
+        while(player.isAlive()){
+            //进入循环，开始准备战斗
+
+            //5.1 重置敌人的属性，敌人属性每场HP+10,ATK+3,DEF+2(敌人：越来越能打） （第二场的时候开始增加
+            //第二场：意味着我第一场胜利了
+            if(wins !=0){
+                //获得到每一个敌人的信息，进行属性点的增加
+                for (int i = 0; i < enemyList.size(); i++) {
+                    EnemyCharacter c = enemyList.get(i);
+                    //HP+10
+                    c.maxHP = c.maxHP +10;
+                    c.HP = c.maxHP;
+                    //ATK+3
+                    c.attack = c.attack +3;
+                    //DEF+2
+                    c.defense = c.defense+2;
+                    //每场战斗之前，如果有减伤的buff,我们需要清空
+                    c.defending = false;
+                }
+            }
+
+            //5.2随机选择敌人（Random）
+            Random r = new Random();
+            int index = r.nextInt(enemyList.size());
+            EnemyCharacter enemy = enemyList.get(index);
+            System.out.println(enemy.show());
+
+            System.exit(0);
+        }
     }
 
     //作用：用来创建一个玩家的角色
