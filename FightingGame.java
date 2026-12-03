@@ -61,8 +61,46 @@ public class FightingGame {
             EnemyCharacter enemy = enemyList.get(index);
             System.out.println(enemy.show());
 
-            System.exit(0);
+            //5.3 战斗开始
+            System.out.println("------------------------");
+            System.out.println("第"+count+"场战斗开始！对手："+enemy.name);
+
+            //跟当前的敌人是第几回合
+            int round = 1;
+            while (player.isAlive()){
+                //显示双方的状态（生命值）
+                System.out.println("--------------------");
+                System.out.println("第"+round +"回合开始！");
+                //打印敌我双方的血条
+                //方法
+                System.out.println(getHealthBar(player.name,player.HP,player.maxHP));
+                System.out.println(getHealthBar(enemy.name,enemy.HP,enemy.maxHP ));
+            }
         }
+    }
+    //定义一个方法打印敌我双方的血条
+    public String getHealthBar(String name,int HP,int maxHP){
+        //满血状态下，打印20个方块
+        int barLength = 20;
+        //最大血量：200
+        //当前血量：100
+        int filled = (int)((HP*1.0/maxHP)*barLength);
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(name).append(":[");
+
+        //利用循环拼接方块和空格
+        for (int i = 0; i < barLength; i++) {
+            if(i<filled){
+                sb.append("方块");
+            }else{
+                sb.append(" ");
+            }
+        }
+        //] 100/100 HP
+        sb.append("]").append(HP).append("/").append(maxHP).append("HP");
+
+        return sb.toString();
     }
 
     //作用：用来创建一个玩家的角色
