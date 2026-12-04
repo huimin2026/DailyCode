@@ -75,6 +75,18 @@ public class FightingGame {
                 //方法
                 System.out.println(getHealthBar(player.name,player.HP,player.maxHP));
                 System.out.println(getHealthBar(enemy.name,enemy.HP,enemy.maxHP ));
+
+                //5.4 玩家回合：选择行动（1.普通攻击/2.强力一击/3.生命汲取）
+                playerTurn(player,enemy);
+
+                //5.5判断敌人是否被击败（判断敌方的血量是否为0）
+                if(!enemy.isAlive()){
+                    System.out.println("你击败了"+enemy.name+"!");
+                    //我方胜利了，连胜计数器自增一次
+                    wins++;
+                    //循环结束，下方的代码就不需要再运行了
+                    break;
+                }
             }
         }
     }
@@ -169,5 +181,67 @@ public class FightingGame {
 
         //把玩家的对象返回
         return  player;
+    }
+    //玩家回合：选择行动（1.普通攻击/2.强力一击/3.生命汲取）
+    public void playerTurn(HeroCharacter player,EnemyCharacter enemy){
+        System.out.println("=====你的回合=====");
+        System.out.println("1.普通攻击");
+        System.out.println("2.强力一击");
+        System.out.println("3.生命汲取");
+        System.out.println("选择行动（1-3）：");
+        Scanner sc = new Scanner(System.in);
+        String choose = sc.next();
+        switch(choose){
+            default:
+                System.out.println("没有这个操作，默认使用普通攻击");
+            case "1":
+                //我方的攻击力 - 对方的防御力 = 伤害
+                int damage1 = calculateDamage(player.attack,enemy.defense);
+                System.out.println("你对"+enemy.name+"使用普通攻击，造成"+damage1+"点伤害");
+                //扣血的操作
+                enemy.takeDamage(damage1);
+                break;
+            case "2":
+                if(player.HP>10){
+                    System.out.println("2.强力一击");
+                    //消耗我方的技能给对方造成了多少点伤害
+                    int damage2 = calculateDamage((int)(player.attack*1.8),enemy.defense);
+                    //提示我给对方造成了多少点伤害
+                    //消耗10HP，你对    使用了强力一击，造成31点伤害！
+                    System.out.println("消耗10HP,你对"+enemy.name+"使用强力一击，造成"+damage2+"点伤害");
+                    //给敌人进行扣血
+                    enemy.takeDamage(damage2);
+                }else{
+                    System.out.println("体力不足，攻击失败~");
+                }
+                break;
+            case "3":
+                if(player.HP>10){
+                    //消耗我方10HP
+                    player.takeDamage(10);
+                    //计算恢复的血量0-20
+                    Random r = new Random();
+                    int healHP = r.nextInt(21);
+                    //真正的我方恢复血量
+                    player.heal(healHP);
+                    //提示：消耗10HP,你使用了生命汲取，恢复了10点生命值！
+                    System.out.println("消耗10HP,你使用了生命汲取，恢复了"+healHP+"点生命值！");
+                }else{
+                    System.out.println("体力不足！恢复生命失败~");
+                }
+                break;
+        }
+    }
+
+    //作用：用来计算双方战斗的时候，造成的伤害
+    //普通攻击的调用方式：calculateDamage(我方攻击力，对方的防御力）；
+    //技能攻击的调用方式：calculateDamage(我方攻击力*百分比，对方的防御力）；
+    public int calculateDamage(int attack,int defense){
+        //攻击力-防御力=造成的伤害
+        int damage = attack - defense;
+        if(damage < 1){
+            damage = 1;
+        }
+        return  damage;
     }
 }
