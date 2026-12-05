@@ -87,9 +87,80 @@ public class FightingGame {
                     //循环结束，下方的代码就不需要再运行了
                     break;
                 }
+                //5.6 敌人回合：选择行动（50%的几率普通 攻击/50%的概率技能攻击/不同的敌人采取不同的技能进行攻击）
+                enemyTurn(enemy,player);
+
+                //5.7 判断玩家是否被击败
+                if(!player.isAlive()){
+                    System.out.println("你击败了"+enemy.name+"!");
+                    break;//战斗停止
+                }
+                //如果没有被击败，则继续下一个回合
+                round++;
+
             }
         }
     }
+    //敌人的回合
+    private void enemyTurn(EnemyCharacter enemy, HeroCharacter player) {
+        System.out.println("========"+enemy.name+"的回合=======");
+
+        //计算当前是普通攻击50%
+        //还是技能攻击50%---猛击 快速攻击 防御姿态 火球术
+        //action:敌人要采取的攻击手段
+        String action = "普通攻击";
+
+        //进行概率的计算
+        Random r = new Random();
+        int num = r.nextInt(10);//0 1 2 3 4(普通攻击） 5 6 7 8 9（技能攻击）
+
+        if(num >= 5){
+            action = enemy.skill;
+        }
+
+        //根据不同的情况，采取不同的手段
+        switch (action){
+            case "普通攻击":
+                System.out.println("敌人采取了普通攻击");
+                //计算敌人用普通攻击给我造成了多少点伤害
+                int damage1 = calculateDamage(enemy.attack,player.defense);
+                //提示
+                System.out.println(enemy.name+"对你使用了普通攻击，造成" + damage1 + "点伤害！");
+                //我方扣血
+                player.takeDamage(damage1);
+                break;
+            case "猛击":
+                System.out.println("战士采取了猛击");
+                int damage2 = calculateDamage((int)(enemy.attack*1.5),player.defense);
+                System.out.println(enemy.name+"对你使用了猛击，造成" + damage2 + "点伤害！");
+                player.takeDamage(damage2);
+                break;
+            case "快速攻击":
+                System.out.println("刺客采取了快速攻击");
+                int damage3=0;
+                for (int i = 0; i < 2; i++) {
+                    int temp = calculateDamage(enemy.attack/2,player.defense);
+                    damage3 = damage3 + temp;
+                }
+                System.out.println(enemy.name+"对你使用了快速攻击，造成" + damage3 + "点伤害！");
+                player.takeDamage(damage3);
+                break;
+            case "防御姿态":
+                System.out.println("坦克采取了防御姿态");
+                //修改变量
+                enemy.defending = true;
+                System.out.println(enemy.name+"摆出了防御姿态");
+                break;
+            case "火球术":
+                System.out.println("法师采取了火球术");
+                int damage4 =calculateDamage((int)(enemy.attack*1.8),player.defense);
+                System.out.println(enemy.name+"对你使用了火球术，造成" + damage4 + "点伤害！");
+                player.takeDamage(damage4);
+                break;
+        }
+
+    }
+
     //定义一个方法打印敌我双方的血条
     public String getHealthBar(String name,int HP,int maxHP){
         //满血状态下，打印20个方块
