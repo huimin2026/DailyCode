@@ -99,6 +99,49 @@ public class FightingGame {
                 round++;
 
             }
+            //5.8 跟一个敌人的战斗结束之后，玩家胜利（继续战斗）玩家失败（游戏停止）
+            if(player.isAlive()){
+                //计算玩家要恢复多少点血（20-40）
+                int healHP = r.nextInt(21) + 20;
+                //恢复玩家的血量
+                player.heal(healHP);
+                //提示
+                System.out.println("战斗结束！你恢复了"+healHP+"点生命值");
+                System.out.println("当前胜场："+wins);
+                System.out.println("===========================");
+            }
+            //5.9每胜利三场，人物的属性就需要增加
+            if(player.isAlive()&&wins>0&&wins%3==0){
+                System.out.println("恭喜！你获得了属性提升！");
+                //提升最大生命值
+                player.maxHP+=30;
+                //提升攻击力
+                player.attack+=5;
+                //提升防御力
+                player.defense+=3;
+                //提示
+                System.out.println("最大生命值+30，攻击力+5，防御力+3");
+                System.out.println("当前属性："+player.show());
+            }
+            //5.10 询问玩家是否继续战斗
+            if(player.isAlive()){
+                System.out.println("继续下一次战斗？（y/n)");
+                Scanner sc = new Scanner(System.in);
+                String choose = sc.next();
+                if("y".equalsIgnoreCase(choose)){
+                    //战斗继续
+                    count++;
+                    //循环继续执行，开始和下一个敌人进行战斗
+                    continue;
+                } else if ("n".equalsIgnoreCase(choose)) {
+                    //表示玩家不想继续玩了，跳出循环，整个游戏全部结束
+                    break;
+                }else{
+                    System.out.println("没有这个选项，默认游戏继续");
+                    continue;
+                }
+
+            }
         }
     }
     //敌人的回合
