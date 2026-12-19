@@ -1,20 +1,13 @@
-package com.itheima.test7;
+package com.itheima.a04test;
 
-public class Cat extends Animal{
+public class Cat {private String name;
 
-    public Cat() {
-
+    public Cat(String name) {
+        this.name = name;
     }
 
-    public Cat(String name,String color){
-        super(name, color);
-    }
     @Override
-    public void eat() {
-        System.out.println("猫吃鱼");
-    }
-
-    public void catchMouse() {
-        System.out.println("猫抓老鼠");
+    public String toString() {
+        return "小猫：" + name;
     }
 }
