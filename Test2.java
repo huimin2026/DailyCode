@@ -1,46 +1,17 @@
-package com.itheima.a04test;
+package com.itheima.a07bigdecimaltest;
 
-import java.util.ArrayList;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class Test2 {
-    public static void main(String[] args) {
-        /*题目
-需求：定义一个集合，添加一些学生对象。学生类属性：id、姓名、年龄。
-要求：
-1. 遍历集合，将所有学生的属性打印在控制台上，每个学生一行。
-2. 定义一个方法，根据 id 查找学生的信息。存在返回索引；不存在返回 -1。*/
+    public static void main(String[] args){
+        BigDecimal b1 = new BigDecimal("10.5");
+        BigDecimal b2 = new BigDecimal("3.2");
 
-        //1.创建集合对象
-        ArrayList<Student>list = new ArrayList<>();
-
-        //2.创建一些学生对象
-        Student s1 = new Student("001", "张三", 18);
-        Student s2 = new Student("002", "李四", 19);
-        Student s3 = new Student("003", "王五", 20);
-
-        //3.添加到集合
-        list.add(s1);
-        list.add(s2);
-        list.add(s3);
-
-        //4.遍历集合，将所有学生的属性打印在控制台上，每个学生一行。
-        for(int i = 0;i<list.size();i++){
-            Student stu = list.get(i);
-            System.out.println(stu.getId() + "\t" + stu.getName() + "\t" + stu.getAge());
-        }
-
-        //5.查找对应的id
-        int index = findStudent(list, "002");
-        System.out.println(index);
-
-    }
-    public static int findStudent(ArrayList<Student> list, String id){
-        for(int i = 0; i < list.size(); i++){
-            Student stu = list.get(i);
-            if(stu.getId().equals(id)){
-                return i;
-            }
-        }
-        return -1;
+        System.out.println("加法："+b1.add(b2));
+        System.out.println("减法："+b1.subtract(b2));
+        System.out.println("乘法："+b1.multiply(b2));
+        //除法：保留2位，四舍五入
+        System.out.println("除法："+b1.divide(b2, RoundingMode.HALF_DOWN));
     }
 }
