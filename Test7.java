@@ -1,19 +1,11 @@
-package com.itheima.a03test;
-
-import java.util.Scanner;
+package itheima.demo;
 
 public class Test7 {
-    public static void main(String[] args) {
-        /*键盘输入两个字符串表示的非负整数，求它们的乘积。
-注意：需要考虑键盘录入的数据过大，超出 int 取值范围的情况。*/
-        Scanner sc = new Scanner(System.in);
-        System.out.println("请输入第一个字符串：");
-        String s1 = sc.nextLine().trim();
-        System.out.println("请输入第二个字符串：");
-        String s2 = sc.nextLine().trim();
-
-        String result = BigMultiply.multiply(s1,s2);
-        System.out.println("乘积为：" + result);
-        sc.close();
+    //定义一个学生类Student,有姓名name和年龄age，封装属性，提供get,set方法，重写toString。在main方法创建一个学生对象，赋值并打印学生信息
+    public static void main(String[] args){
+        Student7 s = new Student7();
+        s.setAge(18);
+        s.setName("小明");
+        System.out.println(s);
     }
 }
